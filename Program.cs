@@ -22,7 +22,7 @@ while(respuesta!="5")
             Console.WriteLine("ingresaste un valor no valido, intentalo de nuevo");
         }
         millas=kilometros*0.621371;
-        Console.WriteLine($"{kilometros}K = {millas}M"); 
+        Console.WriteLine($"{kilometros:F1}K = {millas:F1}M"); 
     }
     if (respuesta == "2")
     {
@@ -32,7 +32,7 @@ while(respuesta!="5")
             Console.WriteLine("ingresaste un valor no valido, intentalo de nuevo");
         }
         kilometros=millas*1.60934;
-        Console.WriteLine($"{millas}M = {kilometros}K"); 
+        Console.WriteLine($"{millas:F1}M = {kilometros:F1}K"); 
 
     }
     if (respuesta == "3")
@@ -43,7 +43,7 @@ while(respuesta!="5")
             Console.WriteLine("ingresaste un valor no valido, intentalo de nuevo");
         }
         Fahrenheit=((Celcius*9)/5)+32;
-        Console.WriteLine($"{Celcius}C = {Fahrenheit}F");
+        Console.WriteLine($"{Celcius:F1}C = {Fahrenheit:F1}F");
     }
     if (respuesta == "4")
     {
@@ -53,7 +53,7 @@ while(respuesta!="5")
             Console.WriteLine("ingresaste un valor no valido, intentalo de nuevo");
         }
         Celcius=(Fahrenheit-32)*5/9;
-        Console.WriteLine($"{Fahrenheit}F = {Celcius}C");
+        Console.WriteLine($"{Fahrenheit:F1}F = {Celcius:F1}C");
     }
     if (respuesta=="5")
     {
