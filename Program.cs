@@ -1,17 +1,62 @@
 ﻿double kilometros;
-Console.WriteLine("ingrese los kilometros que quieras convertir a millas");
-while(!double.TryParse(Console.ReadLine(), out kilometros))
+double millas;
+double Celcius;
+double Fahrenheit;
+string respuesta="";
+Console.WriteLine("------conversor de unidades------");
+while(respuesta!="5")
 {
-    Console.WriteLine("ingresaste un valor no valido");
-    Console.WriteLine("ingrese los kilometros que quieras convertir a millas");
+    Console.WriteLine("ingrese uno de los siguientes numeros para selecionar que unidades convertir");
+    Console.WriteLine("1.Kilometros a millas\n2.Millas a kilometros\n3.Celcius a Fahrenheit\n4.Fahrenheit a Celcius\n5.Salir");
+    respuesta=Console.ReadLine()!;
+    while(respuesta != "1" && respuesta!= "2" &&respuesta!= "3" &&respuesta!= "4" &&respuesta!= "5")
+    {
+        Console.WriteLine("ingresaste un valor no valido, intentalo de nuevo");
+        respuesta=Console.ReadLine()!;
+    }
+    if (respuesta == "1")
+    {
+        Console.WriteLine("ingrese los kilometros que quieras convertir a millas");
+        while(!double.TryParse(Console.ReadLine(), out kilometros))
+        {
+            Console.WriteLine("ingresaste un valor no valido, intentalo de nuevo");
+        }
+        millas=kilometros*0.621371;
+        Console.WriteLine($"{kilometros}K = {millas}M"); 
+    }
+    if (respuesta == "2")
+    {
+        Console.WriteLine("ingresa las millas que quieras convertir a kilometros");
+        while(!double.TryParse(Console.ReadLine(), out millas))
+        {
+            Console.WriteLine("ingresaste un valor no valido, intentalo de nuevo");
+        }
+        kilometros=millas*1.60934;
+        Console.WriteLine($"{millas}M = {kilometros}K"); 
+
+    }
+    if (respuesta == "3")
+    {
+        Console.WriteLine("ingresa los grados Celcius que quieras convertir a Fahrenheit");
+        while(!double.TryParse(Console.ReadLine(),out Celcius))
+        {
+            Console.WriteLine("ingresaste un valor no valido, intentalo de nuevo");
+        }
+        Fahrenheit=((Celcius*9)/5)+32;
+        Console.WriteLine($"{Celcius}C = {Fahrenheit}F");
+    }
+    if (respuesta == "4")
+    {
+        Console.WriteLine("ingrese los grados fahrenheint que quieras convertir a Celcius");
+        while(!double.TryParse(Console.ReadLine(), out Fahrenheit))
+        {
+            Console.WriteLine("ingresaste un valor no valido, intentalo de nuevo");
+        }
+        Celcius=(Fahrenheit-32)*5/9;
+        Console.WriteLine($"{Fahrenheit}F = {Celcius}C");
+    }
+    if (respuesta=="5")
+    {
+        Console.WriteLine("programa terminado");
+    }
 }
-double millas=kilometros*0.621371;
-Console.WriteLine($"{kilometros}K = {millas}M");
-double celcius;
-Console.WriteLine("ingresa los grados celcius que quieras convertir a fahrenheit");
-while(!double.TryParse(Console.ReadLine(), out celcius)){
-    Console.WriteLine("ingresaste un valor no valido");
-    Console.WriteLine("ingresa los grados celcius que quieras convertir a fahrenheit");
-}
-Double fahrenheit=((celcius*9)/5)+32;
-Console.WriteLine($"{celcius}C = {fahrenheit}F");
